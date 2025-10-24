@@ -1,0 +1,81 @@
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden; /* Prevent double scrollbars */
+}
+
+.pdf-viewer-container {
+  flex: 1; /* Takes up 50% of the space */
+  overflow: auto; /* Adds scrollbars if PDF is long */
+  background-color: #f0f0f0;
+  padding: 20px 0;
+}
+
+.analysis-container {
+  flex: 1; /* Takes up 50% of the space */
+  padding: 24px;
+  overflow: auto;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  border-left: 1px solid #ddd;
+}
+
+/* This is the class for the PDF page wrapper */
+.pdf-page-wrapper {
+  position: relative;
+  margin: 0 auto; /* Center the page */
+  margin-bottom: 20px; /* Space between pages */
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  /* This prevents the highlight from overflowing */
+  overflow: hidden; 
+}
+
+/* This is the yellow highlight box */
+.highlight-box {
+  position: absolute;
+  background-color: rgba(255, 255, 0, 0.3); /* Lighter yellow with 30% opacity */
+  border: 1px solid rgba(232, 185, 35, 0.5); /* Lighter border */
+  z-index: 1;
+  pointer-events: none; /* Allows clicking through it */
+  transition: all 0.2s ease-in-out;
+  mix-blend-mode: multiply; /* This helps blend with the text better */
+}
+
+/* Style for the clickable citations */
+.citation {
+  color: #0055c4;
+  text-decoration: underline;
+  cursor: pointer;
+  font-weight: bold;
+  padding: 0 2px;
+}
+
+.citation:hover {
+  color: #003377;
+  background-color: #f0f8ff;
+}
+
+/* Style for the 'Clear Highlight' button */
+.clear-button {
+  background-color: #f8f8f8;
+  border: 1px solid #ccc;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  margin-bottom: 16px;
+  transition: all 0.2s ease;
+}
+
+.clear-button:hover {
+  background-color: #eee;
+  border-color: #bbb;
+}
+
+h2, h3, h4 {
+  border-bottom: 1px solid #eee;
+  padding-bottom: 8px;
+  margin-top: 24px;
+}
+
